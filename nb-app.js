@@ -1,6 +1,7 @@
 
 (function(){
 'use strict';
+
 var gal = document.getElementById('inkyGrove');
 if(gal){
 var slides = [].slice.call(gal.querySelectorAll('.lemon-niche img'));
@@ -30,6 +31,7 @@ x0 = null;
 }, {passive:true});
 show(0);
 }
+
 function selector(rootId, triggerSel, onChange){
 var g = document.getElementById(rootId);
 if(!g) return;
@@ -53,9 +55,11 @@ triggers[n].focus(); show(n);
 });
 show(0);
 }
+
 var wireBox = document.querySelector('.dewy-juniper .coral-orbit');
 var center = document.querySelector('.mellow-badge .rustic-knot');
 var active = null;
+
 function drawWire(btn){
 if(!wireBox || !center || !btn) return;
 active = btn;
@@ -84,9 +88,11 @@ wireBox.querySelector('polyline').setAttribute('points', x1+','+y1+' '+elbow+','
 var pt = wireBox.querySelector('circle');
 pt.setAttribute('cx', x1); pt.setAttribute('cy', y1);
 }
+
 selector('urbanPlume', '.proud-moss button', drawWire);
 addEventListener('resize', function(){ drawWire(active); });
 addEventListener('load', function(){ drawWire(active); });
+
 var targets = document.querySelectorAll('.rapid-arch');
 if(targets.length && 'IntersectionObserver' in window){
 var io = new IntersectionObserver(function(ents){
@@ -103,14 +109,3 @@ targets.forEach(function(el){ io.observe(el); });
 targets.forEach(function(el){ el.classList.add('tender-alder'); });
 }
 })();
-
-
-(function(){function pad(n){return String(n).padStart(2,'0')}
-var K='nb_deadline',end=0;function mid(){var x=new Date();x.setHours(24,0,0,0);return x.getTime()}
-try{end=Number(sessionStorage.getItem(K))}catch(e){}
-if(!end||end<=Date.now()||end-Date.now()>864e5){end=mid();try{sessionStorage.setItem(K,end)}catch(e){}}
-function set(c,v){[].forEach.call(document.querySelectorAll(c),function(e){e.textContent=v})}
-function tick(){var d=Math.max(0,end-Date.now()),t=Math.floor(d/1000);
-set('.nb-h',pad(Math.floor(t/3600))+' HRS');set('.nb-m',pad(Math.floor(t%3600/60))+' MIN');set('.nb-s',pad(t%60)+' SEC');
-if(d===0){end=mid();try{sessionStorage.setItem(K,end)}catch(e){}}}
-tick();setInterval(tick,1000)})();
