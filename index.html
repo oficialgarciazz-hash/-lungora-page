@@ -77,8 +77,8 @@ section{padding:var(--sec) 0}
 /* top bar + header */
 .topbar{background:var(--maroon);text-align:center;font-size:13px;font-weight:700;letter-spacing:.02em;padding:9px 14px}
 .topbar b{background:var(--gold);color:#140F0D;border-radius:4px;padding:2px 8px;margin:0 6px}
-.site-head{position:sticky;top:0;z-index:50;background:rgba(15,13,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.site-head{background:rgba(15,13,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;min-height:44px;font-family:var(--display);font-size:26px;letter-spacing:.04em}
 .logo i{font-style:normal;color:var(--gold)}
 .logo svg{width:30px;height:30px}
@@ -87,7 +87,7 @@ section{padding:var(--sec) 0}
 /* hero */
 .hero{padding:clamp(22px,4vw,52px) 0 clamp(40px,6vw,72px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
-@media(min-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px)}.hero-media{position:sticky;top:84px}}
+@media(min-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px)}.hero-media{position:sticky;top:20px}}
 .gallery{display:grid;gap:10px}
 .stage{position:relative;border-radius:var(--r);overflow:hidden;background:radial-gradient(circle at 50% 42%,#5A1A1E 0%,#2A1513 45%,#141110 80%);box-shadow:var(--ring)}
 .stage img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:6%}
@@ -348,12 +348,14 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
 .cta:hover{box-shadow:0 18px 46px -8px rgba(255,138,31,.8),inset 0 1px 0 rgba(255,255,255,.4)}
 .buy{background:linear-gradient(180deg,#FFB35C,#FF8A1F 52%,#F0700A);color:#1A0D04;text-shadow:none}
 @media(prefers-reduced-motion:no-preference){
- .cta,.kit .buy{animation:pulse 1.9s ease-in-out infinite}
+ .cta.go,.kit .buy{animation:pulse 1.25s ease-in-out infinite}
  .cta:hover,.kit:hover .buy{animation-play-state:paused}
  .cta::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:shine 4.2s ease-in-out infinite;pointer-events:none}
  .sbar i{animation:grow 1.1s var(--ease) both}
 }
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,138,31,.75),0 10px 26px -10px rgba(255,138,31,.7)}50%{transform:scale(1.045);box-shadow:0 0 0 11px rgba(255,138,31,0),0 14px 38px -6px rgba(255,138,31,.95)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,138,31,.75)}50%{box-shadow:0 0 0 9px rgba(255,138,31,.12)}}
+@media(prefers-reduced-motion:reduce){.cta.go,.kit .buy{animation:glow 1.6s ease-in-out infinite}}
 @keyframes shine{0%,60%{left:-40%}100%{left:120%}}
 @keyframes grow{from{width:0}}
 .topbar{display:grid}.topbar span{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s}.topbar span.on{opacity:1;visibility:visible}
@@ -387,7 +389,32 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
 .pk-sum{margin:0 0 18px}.pk-sum div{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:15px}
 .pk-sum dt{color:var(--muted)}.pk-sum dd{margin:0;font-weight:700}.pk-sum .t dd{font-size:26px;font-weight:800;color:var(--gummy)}.pk-sum s{font-size:16px;font-weight:600;color:var(--muted)}
 .pk-note{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
-.final .stage img{transition:opacity .2s}
+.men{background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.men-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:center}
+@media(min-width:900px){.men-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}}
+.men-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.men-ph img{width:100%;aspect-ratio:506/644;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.14)}
+.men-ph img:nth-child(2){transform:translateY(-12px);border-color:var(--gummy)}
+.men-ph small{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--muted)}
+.men h2{font-size:clamp(28px,3.6vw,44px)}
+.men ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.men li{display:flex;gap:12px;font-size:16px;line-height:1.5}
+.offers{background:radial-gradient(90% 60% at 50% 32%,#7A1F24 0%,#3A1214 48%,var(--bg) 100%)}
+.offers .note,.offers .fine{color:rgba(255,255,255,.82)}
+.kit .buy{font-size:21px;padding:17px 14px}
+.kit.best .buy{font-size:24px}
+.tagk{background:#EEE7E2;color:#3A2A26;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:7px}
+.tagk.hot{background:var(--gold-light);color:#140F0D}
+.burst{position:absolute;top:112px;right:14px;z-index:2;width:74px;height:74px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-content:center;text-align:center;font-size:12px;font-weight:800;line-height:1.1;transform:rotate(10deg);box-shadow:0 8px 18px -6px rgba(0,0,0,.5)}
+.burst b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1}
+.gk{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#1A1514}
+.buybar{border-top:2px solid var(--gummy);padding-top:12px;transform:none}
+.buybar .info i{font-style:normal;background:var(--maroon);border-radius:4px;padding:2px 7px;margin-right:4px;font-size:.88em;white-space:nowrap}
+.buybar .info s{color:var(--muted);font-weight:600}
+.buybar .info b{font-size:17px;line-height:1.35}
+.buybar .cta{min-height:54px;padding:13px 34px;font-size:18px}
+@media(max-width:520px){.buybar .info b{font-size:14.5px}.buybar .cta{padding:12px 20px;font-size:16px;letter-spacing:.04em}.buybar .cta .arr{display:none}}
+body{padding-bottom:96px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SodaPeak Review","url":"https://wellspringmarket.shop/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Wellspring Market","url":"https://wellspringmarket.shop/"}</script>
@@ -418,7 +445,6 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="SodaPeak review home"><svg aria-hidden="true"><use href="#horse"/></svg><span>Soda<i>Peak</i></span></a>
-    <a class="head-cta" href="#offers">See Prices <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </header>
 
@@ -471,7 +497,7 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
         <div><b>60 Days</b><span>Money-back guarantee</span></div>
         <div><b>Free</b><span>US shipping on 3 &amp; 6</span></div>
       </div>
-      <a class="cta" href="#offers">See Today&rsquo;s Prices: From $49 a Bottle <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <a class="cta go" href="#offers">Get SodaPeak From $49 a Bottle <span class="arr" aria-hidden="true">&rarr;</span></a>
       <ul class="trust">
         <li><svg width="15" height="15" aria-hidden="true"><use href="#shield"/></svg>60-Day Money-Back</li>
         <li><svg width="15" height="15" aria-hidden="true"><use href="#truck"/></svg>Free US Shipping on 3+</li>
@@ -499,16 +525,33 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
   </div>
 </section>
 
+<!-- MEN -->
+<section class="men">
+  <div class="wrap men-grid">
+    <div class="men-ph"><img src="/lp-src/img/man-1.webp" alt="Man on his sofa holding a bottle of SodaPeak" width="506" height="644" loading="lazy"><img src="/lp-src/img/man-2.webp" alt="Man at home holding a bottle of SodaPeak" width="506" height="644" loading="lazy"><img src="/lp-src/img/man-3.webp" alt="Man in his kitchen holding a bottle of SodaPeak" width="506" height="644" loading="lazy"><small>Illustrative photos. Not customer testimonials.</small></div>
+    <div>
+      <p class="eyebrow">Made for men like you</p>
+      <h2>You Don&rsquo;t Need Another Excuse. You Need a Routine You&rsquo;ll Keep.</h2>
+      <ul>
+        <li><svg class="check" aria-hidden="true"><use href="#ok"/></svg><span><b>One gummy with your coffee.</b> No pills, no shakes, nothing to remember twice.</span></li>
+        <li><svg class="check" aria-hidden="true"><use href="#ok"/></svg><span><b>Six ingredients, every dose on the label.</b> You know exactly what you&rsquo;re taking.</span></li>
+        <li><svg class="check" aria-hidden="true"><use href="#ok"/></svg><span><b>60 days to judge it yourself.</b> Not satisfied after 30 days of use? Ask for your money back.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- OFFERS -->
 <section class="offers" id="offers">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Choose your package</p>
-      <h2>The One We&rsquo;d Pick: 6 Bottles at $49 Each</h2>
+      <h2>Save Up to 72% on SodaPeak</h2>
       <p class="note">Same prices as the SodaPeak order page. One-time payment, and the bigger the kit, the lower the price per bottle.</p>
     </div>
     <div class="kits">
       <a class="kit" href="https://mwebtracepoint.com/13593/2362/2/" data-kit="k2" rel="nofollow sponsored noopener">
+        <div class="tagk">Basic offer</div>
         <div class="kit-top"><b>2 Bottles</b><span>60-day supply</span></div>
         <div class="kit-body">
           <img src="/lp-src/img/kit-2.webp" alt="2 bottles of SodaPeak" width="640" height="640" loading="lazy">
@@ -516,11 +559,11 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
           <div class="save">YOU SAVE $200 &middot; 56% OFF</div><div class="sbar" aria-hidden="true"><i style="--w:56%"></i></div><div class="day">About <b>$2.63</b> a day</div>
           <span class="buy">BUY NOW</span>
           <div class="total">Total $158<s>$358</s></div>
-          <div class="ship paid">+ $9.99 shipping</div>
+          <div class="ship paid">+ $9.99 shipping</div><div class="gk"><svg width="16" height="16" aria-hidden="true"><use href="#ok"/></svg>60-day money-back guarantee</div>
         </div>
       </a>
       <a class="kit best" href="https://mwebtracepoint.com/13593/2362/2/" data-kit="k6" rel="nofollow sponsored noopener">
-        <div class="ribbon">Our pick &middot; Best value</div>
+        <div class="ribbon">Best offer &middot; Biggest discount</div><span class="burst" aria-hidden="true"><b>72%</b>OFF</span>
         <div class="kit-top"><b>6 Bottles</b><span>180-day supply</span></div>
         <div class="kit-body">
           <img src="/lp-src/img/kit-6.webp" alt="6 bottles of SodaPeak" width="800" height="800" loading="lazy">
@@ -528,10 +571,11 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
           <div class="save">YOU SAVE $780 &middot; 72% OFF</div><div class="sbar" aria-hidden="true"><i style="--w:72%"></i></div><div class="day">About <b>$1.63</b> a day</div>
           <span class="buy">BUY NOW</span>
           <div class="total">Total $294<s>$1,074</s></div>
-          <div class="ship">+ FREE US shipping</div>
+          <div class="ship">+ FREE US shipping</div><div class="gk"><svg width="16" height="16" aria-hidden="true"><use href="#ok"/></svg>60-day money-back guarantee</div>
         </div>
       </a>
       <a class="kit" href="https://mwebtracepoint.com/13593/2362/2/" data-kit="k3" rel="nofollow sponsored noopener">
+        <div class="tagk hot">Most popular</div>
         <div class="kit-top"><b>3 Bottles</b><span>90-day supply</span></div>
         <div class="kit-body">
           <img src="/lp-src/img/kit-3.webp" alt="3 bottles of SodaPeak" width="640" height="640" loading="lazy">
@@ -539,7 +583,7 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
           <div class="save">YOU SAVE $330 &middot; 61% OFF</div><div class="sbar" aria-hidden="true"><i style="--w:61%"></i></div><div class="day">About <b>$2.30</b> a day</div>
           <span class="buy">BUY NOW</span>
           <div class="total">Total $207<s>$537</s></div>
-          <div class="ship">+ FREE US shipping</div>
+          <div class="ship">+ FREE US shipping</div><div class="gk"><svg width="16" height="16" aria-hidden="true"><use href="#ok"/></svg>60-day money-back guarantee</div>
         </div>
       </a>
     </div>
@@ -766,7 +810,7 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
         <div><dt>US shipping</dt><dd id="pkShip">Free</dd></div>
         <div class="t"><dt>Total</dt><dd><s id="pkOld">$1,074</s> <span id="pkTot">$294</span></dd></div>
       </dl>
-      <a class="cta" id="pkBuy" href="https://mwebtracepoint.com/13593/2362/2/" data-kit="k6" rel="nofollow sponsored noopener"><span id="pkTxt">Buy 6 Bottles for $294</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <a class="cta go" id="pkBuy" href="https://mwebtracepoint.com/13593/2362/2/" data-kit="k6" rel="nofollow sponsored noopener"><span id="pkTxt">Buy 6 Bottles for $294</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
       <p class="pk-note">You confirm the package on the SodaPeak order page.</p>
       <p class="fine"><b>Note:</b> The 72% is on the 6-bottle kit: $294 instead of the $1,074 list price on the order page. SodaPeak is sold through its own order page, with BuyGoods as the retailer. This site is an independent review and earns a commission on your order.</p>
     </div>
@@ -856,22 +900,16 @@ footer{background:#0A0908;border-top:1px solid var(--line);color:rgba(255,255,25
   </div>
 </footer>
 
-<div class="buybar" id="buybar" aria-hidden="true">
+<div class="buybar show" id="buybar">
   <div class="wrap">
-    <div class="info"><img src="/lp-src/img/kit-6-s.webp" alt="" width="52" height="52" loading="lazy"><div><b>SodaPeak &middot; from $49 a bottle</b><span>60-day money-back guarantee &middot; free US shipping on 3+</span></div></div>
-    <a class="cta" href="#offers" tabindex="-1">Choose My Package <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <div class="info"><img src="/lp-src/img/kit-6-s.webp" alt="" width="52" height="52"><div><b><i>72% OFF</i> 6 bottles: $294 <s>$1,074</s></b><span>Only $49 a bottle &middot; free US shipping &middot; 60-day money-back guarantee</span></div></div>
+    <a class="cta go" href="https://mwebtracepoint.com/13593/2362/2/" data-kit="bar" rel="nofollow sponsored noopener">Buy Now <span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
 </div>
 
 <script>
 (function(){
 'use strict';
-/* sticky buy bar: shows after the hero, hides while the price cards are on screen */
-var bar=document.getElementById('buybar'),hero=document.querySelector('.hero'),offers=document.getElementById('offers');
-if(bar&&hero&&offers&&'IntersectionObserver' in window){var pastHero=false,atOffers=false;
- function upd(){var on=pastHero&&!atOffers;bar.classList.toggle('show',on);bar.setAttribute('aria-hidden',!on);bar.querySelector('a').tabIndex=on?0:-1}
- new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd()}).observe(hero);
- new IntersectionObserver(function(e){atOffers=e[0].isIntersecting;upd()},{threshold:.15}).observe(offers);}
 /* gallery */
 var g=document.getElementById('gallery');
 if(g){var imgs=g.querySelectorAll('.stage img'),th=g.querySelectorAll('.thumbs button'),ct=g.querySelector('.counter'),cur=0;
